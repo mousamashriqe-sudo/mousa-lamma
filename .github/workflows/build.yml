@@ -1,4 +1,4 @@
-name: Build Mousa LAMMA APK V3
+name: Build Hat EhsebLak APK V6
 
 on:
   workflow_dispatch:
@@ -16,9 +16,10 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q Mousa_Lamma_V3.zip -d extracted
-          cp -a extracted/Mousa_Lamma/. .
+          unzip -q Mousa_Hat_EhsebLak_V6.zip -d extracted
+          cp -a extracted/Hat_EhsebLak/. .
           test -f app/src/main/assets/index.html
+          test -f app/src/main/assets/js/app.bundle.js
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -35,6 +36,10 @@ jobs:
         run: |
           node tools/build-assets.mjs
           npm test
+          node --check app/src/main/assets/js/core.js
+          node --check app/src/main/assets/js/app.js
+          node --check app/src/main/assets/js/core.bundle.js
+          node --check app/src/main/assets/js/app.bundle.js
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -57,7 +62,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Mousa-Lamma-V3-APK
+          name: Hat-EhsebLak-V6-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
